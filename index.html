@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskPet CyberCute Elite 🐾</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Capas de efectos de fondo -->
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="bg-mesh"></div>
+
+    <!-- Contenedor global de avisos flotantes -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- PANTALLA 1: BIENVENIDA -->
+    <section id="welcome" class="screen">
+        <div class="glass-card welcome-card">
+            <div class="pet-hero">🐱</div>
+            <h1 class="brand-title">TaskPet</h1>
+            <p class="brand-subtitle">Transforma tu rutina en una aventura mágica de productividad y misiones tiernas.</p>
+            <button class="btn-primary" onclick="showRegister()">Comenzar Aventura 🌟</button>
+        </div>
+    </section>
+
+    <!-- PANTALLA 2: REGISTRO -->
+    <section id="register" class="screen hidden">
+        <div class="glass-card login-card">
+            <div class="avatar-mini">🔒</div>
+            <h2>Crear Cuenta</h2>
+            <p class="form-desc">Tu guardián virtual está listo para conocerte</p>
+            
+            <div class="input-group">
+                <input id="username" type="text" required placeholder=" ">
+                <label>Nombre de usuario</label>
+            </div>
+            
+            <div class="input-group">
+                <input id="password" type="password" required placeholder=" ">
+                <label>Contraseña</label>
+            </div>
+            
+            <button class="btn-primary" onclick="registerUser()">Desbloquear Reino ✨</button>
+        </div>
+    </section>
+
+    <!-- PANTALLA 3: LA APP COMPLETA -->
+    <div id="app" class="app-container hidden">
+        <header class="app-header">
+            <h1>TaskPet <span class="premium-badge">ELITE</span></h1>
+        </header>
+        
+        <main class="app-content">
+            <!-- COMPONENTE MASCOTA -->
+            <div class="card pet-card">
+                <div class="pet-avatar-wrapper">
+                    <div id="petBig" class="pet">🐱</div>
+                </div>
+                <h3 id="petMood">¡Hagamos magia hoy!</h3>
+                
+                <button class="btn-feed" onclick="feedPet()">
+                    <span class="btn-feed-icon">🍲</span> Alimentar Guardián
+                </button>
+
+                <div class="stats-container">
+                    <div class="stat-box xp-box">
+                        <span class="stat-icon">✨</span>
+                        <div class="stat-info">
+                            <span class="stat-label">Experiencia</span>
+                            <span class="stat-value" id="xp">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-box food-box">
+                        <span class="stat-icon">🍬</span>
+                        <div class="stat-info">
+                            <span class="stat-label">Comiditas</span>
+                            <span class="stat-value" id="food">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMPONENTE POMODORO -->
+            <div class="card pomodoro-card">
+                <h2>⏱️ Enfoque Cósmico</h2>
+                <p class="card-subtitle">Sincroniza tu mente y gana dulces de energía</p>
+                <div class="pomodoro-timer" id="pomoDisplay">25:00</div>
+                <div class="pomodoro-controls">
+                    <button class="btn-pomo" id="btnStartPomo" onclick="togglePomodoro()">Iniciar Enfoque 🚀</button>
+                    <button class="btn-pomo btn-pomo-reset" onclick="resetPomodoro()">Reiniciar</button>
+                </div>
+            </div>
+
+            <!-- COMPONENTE CALENDARIO -->
+            <div class="card calendar-card">
+                <h2>📅 Mi Calendario</h2>
+                <p class="card-subtitle">Selecciona un día para gestionar tus misiones</p>
+                <div id="calendar" class="calendar-grid"></div>
+            </div>
+
+            <!-- COMPONENTE ACTIVIDADES -->
+            <div class="card tasks-card">
+                <h2>✨ Actividades <span id="selected" class="day-badge">Ninguno</span></h2>
+                
+                <div class="task-form">
+                    <div class="input-group">
+                        <input id="taskName" type="text" required placeholder=" ">
+                        <label>¿Qué vas a lograr hoy?</label>
+                    </div>
+                    
+                    <div class="select-row">
+                        <select id="type">
+                            <option value="Tarea">📝 Tarea</option>
+                            <option value="Proyecto">🚀 Proyecto</option>
+                        </select>
+                        <select id="priority">
+                            <option value="No urgente">🟢 Normal</option>
+                            <option value="Urgente">🔴 Urgente</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn-secondary" onclick="addTask()">Añadir Actividad 💖</button>
+                </div>
+                
+                <ul id="taskList" class="task-list"></ul>
+            </div>
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

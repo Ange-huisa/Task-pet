@@ -1,0 +1,246 @@
+/* --- RAÍZ DE DISEÑO ULTRA-NEÓN PREMIUM --- */
+:root {
+    --bg-deep-space: #030207;
+    --glass-background: rgba(12, 9, 24, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.07);
+    
+    /* Paleta Pastel Eléctrica */
+    --neon-pink: #ffaec9;
+    --neon-purple: #cc99ff;
+    --neon-blue: #aae0ff;
+    --neon-green: #b2f7cd;
+    --neon-orange: #ffc499;
+    
+    --text-pure: #f8f8fc;
+    --text-muted: #6e6a85;
+    
+    --font-rounded: 'Fredoka', sans-serif;
+    --font-modern: 'Space Grotesk', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0; padding: 0;
+    transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+body {
+    font-family: var(--font-modern);
+    background: var(--bg-deep-space);
+    color: var(--text-pure);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+.hidden { display: none !important; }
+
+/* --- DISEÑO DE ORBES DE LUZ FLUIDOS (AURORAS DE FONDO) --- */
+@keyframes drift {
+    0% { transform: translate(0px, 0px) scale(1); }
+    50% { transform: translate(40px, -70px) scale(1.25); filter: blur(100px); }
+    100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.aurora-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -2;
+    opacity: 0.15;
+    mix-blend-mode: screen;
+}
+.orb-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: var(--neon-purple); animation: drift 22s infinite ease-in-out; }
+.orb-2 { bottom: -10%; right: -10%; width: 60vw; height: 60vw; background: var(--neon-pink); animation: drift 18s infinite ease-in-out alternate; }
+.orb-3 { top: 40%; left: 30%; width: 35vw; height: 35vw; background: var(--neon-blue); animation: drift 25s infinite ease-in-out 2s; }
+
+.bg-mesh {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+    background-size: 40px 40px; z-index: -1; opacity: 0.6;
+}
+
+/* --- ANIMACIONES DE ATRACTIVO VISUAL --- */
+@keyframes pulseFloat {
+    0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 8px 20px rgba(255,174,201,0.25)); }
+    50% { transform: translateY(-15px) scale(1.06); filter: drop-shadow(0 25px 35px rgba(204,153,255,0.45)); }
+}
+
+@keyframes entrance {
+    from { transform: translateY(40px) scale(0.96); opacity: 0; filter: blur(10px); }
+    to { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
+}
+
+@keyframes bounceBite {
+    0%, 100% { transform: scale(1); }
+    30% { transform: scale(1.35) rotate(10deg); }
+    60% { transform: scale(0.8) rotate(-10deg); }
+    80% { transform: scale(1.15); }
+}
+
+/* --- TARJETAS GLASSMORPHISM DE ALTO IMPACTO --- */
+.screen {
+    height: 100vh; display: flex; justify-content: center; align-items: center; padding: 24px;
+}
+
+.glass-card {
+    width: 100%; max-width: 400px; padding: 45px 35px; border-radius: 40px;
+    background: var(--glass-background);
+    backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(255,255,255,0.1);
+    text-align: center; animation: entrance 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pet-hero { font-size: 100px; margin-bottom: 25px; animation: pulseFloat 4s ease-in-out infinite; }
+.brand-title {
+    font-family: var(--font-rounded); font-size: 3.6rem; letter-spacing: -1px;
+    background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px;
+}
+.brand-subtitle, .form-desc { color: var(--text-muted); font-size: 1.05rem; line-height: 1.6; margin-bottom: 35px; }
+.avatar-mini { font-size: 50px; margin-bottom: 15px; text-shadow: 0 0 15px var(--neon-purple); }
+
+/* --- CONTENEDOR PRINCIPAL APP --- */
+.app-container { max-width: 480px; margin: 0 auto; padding: 30px 24px 130px 24px; animation: entrance 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.app-header h1 { font-family: var(--font-rounded); text-align: center; font-size: 2.1rem; letter-spacing: -0.5px; margin-bottom: 25px; }
+.premium-badge {
+    font-size: 0.5em; background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+    color: #030207; padding: 5px 14px; border-radius: 30px; font-weight: bold; vertical-align: middle; margin-left: 6px; box-shadow: 0 0 15px rgba(170,224,255,0.4);
+}
+
+.card {
+    background: var(--glass-background); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border); border-radius: 38px; padding: 30px; margin-bottom: 26px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.45), inset 0 1px 1px rgba(255,255,255,0.05);
+}
+.card h2 { font-family: var(--font-rounded); font-size: 1.5rem; color: #ffffff; letter-spacing: -0.3px; }
+.card-subtitle { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; margin-bottom: 20px; }
+
+/* MASCOTA INTERACTIVA */
+.pet-card { text-align: center; border: 1px solid rgba(255, 174, 201, 0.12); position: relative; overflow: hidden; }
+.pet-avatar-wrapper { background: radial-gradient(circle, rgba(204, 153, 255, 0.18) 0%, transparent 70%); display: inline-block; padding: 20px; border-radius: 50%; margin-bottom: 5px; }
+.pet { font-size: 95px; animation: pulseFloat 3.2s ease-in-out infinite; display: inline-block; }
+.pet.eating-anim { animation: bounceBite 0.6s ease-in-out !important; }
+#petMood { font-size: 1.15rem; color: var(--neon-pink); margin-bottom: 20px; font-weight: 600; font-family: var(--font-rounded); }
+
+/* CONTROLES Y BOTONES LÍQUIDOS */
+.btn-primary {
+    background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+    color: #030207; font-family: var(--font-rounded); font-size: 1.2rem; font-weight: 600;
+    border: none; padding: 18px 32px; border-radius: 24px; cursor: pointer; width: 100%;
+    box-shadow: 0 10px 28px rgba(204, 153, 255, 0.35);
+}
+.btn-primary:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 15px 35px rgba(255, 174, 201, 0.55); }
+
+.btn-secondary {
+    background: rgba(204, 153, 255, 0.05); color: var(--neon-purple);
+    border: 2px solid rgba(204, 153, 255, 0.25); font-family: var(--font-rounded);
+    padding: 16px; border-radius: 22px; cursor: pointer; width: 100%; font-size: 1.1rem; font-weight: 600;
+}
+.btn-secondary:hover { background: var(--neon-purple); color: #030207; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(204, 153, 255, 0.4); }
+
+.btn-feed {
+    background: linear-gradient(135deg, var(--neon-orange), #ff7a1a);
+    color: #030207; font-family: var(--font-rounded); font-weight: 600;
+    border: none; padding: 12px 28px; border-radius: 20px; font-size: 1.05rem;
+    cursor: pointer; margin-bottom: 25px; display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 0 6px 20px rgba(255, 122, 26, 0.25);
+}
+.btn-feed:hover { transform: scale(1.06) translateY(-2px); box-shadow: 0 10px 28px rgba(255, 122, 26, 0.45); }
+
+/* SECCIÓN TEMPORIZADOR POMODORO */
+.pomodoro-card { text-align: center; border: 1px dashed rgba(170, 224, 255, 0.25); }
+.pomodoro-timer {
+    font-size: 4rem; font-family: var(--font-rounded); font-weight: bold;
+    color: var(--neon-blue); margin: 15px 0; text-shadow: 0 0 25px rgba(170, 224, 255, 0.4);
+}
+.pomodoro-controls { display: flex; justify-content: center; gap: 14px; }
+.btn-pomo {
+    background: var(--neon-blue); color: #030207; font-family: var(--font-rounded);
+    border: none; padding: 12px 24px; border-radius: 18px; font-weight: 600; cursor: pointer; font-size: 1rem;
+}
+.btn-pomo:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 6px 20px rgba(170, 224, 255, 0.4); }
+.btn-pomo-reset { background: rgba(255,255,255,0.04); color: white; border: 1px solid rgba(255,255,255,0.08); }
+.btn-pomo-reset:hover { background: rgba(255,255,255,0.1); }
+
+/* CAMPOS DE ENTRADA DINÁMICOS */
+.input-group { position: relative; margin-bottom: 24px; width: 100%; }
+.input-group input {
+    width: 100%; padding: 20px; background: rgba(255, 255, 255, 0.02);
+    border: 2px solid rgba(255, 255, 255, 0.06); border-radius: 22px;
+    color: white; font-size: 1.05rem; outline: none; font-family: var(--font-modern);
+}
+.input-group label { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; font-size: 1rem; }
+.input-group input:focus, .input-group input:not(:placeholder-shown) { border-color: var(--neon-pink); background: rgba(255, 174, 201, 0.02); box-shadow: 0 0 20px rgba(255, 174, 201, 0.1); }
+.input-group input:focus + label, .input-group input:not(:placeholder-shown) + label { top: 0; font-size: 0.85rem; color: var(--neon-pink); background: #0b0914; padding: 0 10px; border-radius: 8px; }
+
+.select-row { display: flex; gap: 14px; margin-bottom: 24px; }
+select {
+    flex: 1; padding: 16px; background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 255, 255, 0.06); border-radius: 18px;
+    color: white; outline: none; font-size: 1rem; cursor: pointer; font-family: var(--font-modern);
+}
+select:focus { border-color: var(--neon-purple); }
+
+/* MARCADORES DE ESTADÍSTICAS */
+.stats-container { display: flex; gap: 16px; }
+.stat-box {
+    flex: 1; display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 24px;
+    background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255,255,255,0.04);
+}
+.stat-icon { font-size: 28px; }
+.stat-info { display: flex; flex-direction: column; text-align: left; }
+.stat-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+.stat-value { font-weight: 700; font-size: 1.3rem; color: white; font-family: var(--font-rounded); }
+
+/* CALENDARIO DE CRISTAL */
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.day {
+    aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, 0.02); border-radius: 15px; font-weight: 600;
+    font-size: 0.95rem; cursor: pointer; border: 1px solid rgba(255,255,255,0.02);
+}
+.day:hover { background: rgba(255, 174, 201, 0.25); color: white; transform: scale(1.15) translateY(-2px); z-index: 5; }
+.day.selected-day-style {
+    background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+    color: #030207; box-shadow: 0 8px 25px rgba(255, 174, 201, 0.45); font-weight: bold;
+}
+.day-badge { background: var(--neon-blue); color: #030207; padding: 4px 14px; border-radius: 14px; font-size: 0.85rem; font-weight: bold; float: right; }
+
+/* LISTA DE MISIONES */
+.task-list { list-style: none; margin-top: 10px; }
+.task-item {
+    background: rgba(255, 255, 255, 0.01); padding: 18px; border-radius: 24px; margin-top: 14px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-left: 5px solid var(--neon-blue); animation: entrance 0.4s ease-out;
+    border: 1px solid rgba(255,255,255,0.03); border-left: 5px solid var(--neon-blue);
+}
+.task-item.urgente { border-left-color: var(--neon-pink); background: rgba(255, 174, 201, 0.01); }
+.task-meta { font-size: 0.85rem; color: var(--text-muted); display: block; margin-top: 5px; font-weight: 500; }
+.task-item button {
+    background: var(--neon-green); color: #030207; border: none; padding: 10px 18px;
+    border-radius: 14px; font-weight: bold; cursor: pointer; font-family: var(--font-rounded); font-size: 0.9rem;
+}
+.task-item button:hover { transform: scale(1.08); box-shadow: 0 0 18px rgba(178, 247, 205, 0.5); }
+
+/* BARRA FLOTANTE DE NAVEGACIÓN NAV */
+.navbar {
+    position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%);
+    width: calc(100% - 48px); max-width: 430px; background: rgba(10, 8, 20, 0.9);
+    backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.08); padding: 16px; border-radius: 30px;
+    display: flex; justify-content: space-around; box-shadow: 0 20px 50px rgba(0,0,0,0.75); z-index: 100;
+}
+.nav-item { background: transparent; border: none; font-size: 26px; cursor: pointer; padding: 8px 20px; border-radius: 18px; }
+.nav-item.active { background: rgba(255, 174, 201, 0.14); color: var(--neon-pink); text-shadow: 0 0 15px rgba(255,174,201,0.6); }
+
+/* TOASTS (NOTIFICACIONES GLOW) */
+.toast-container { position: fixed; top: 30px; left: 50%; transform: translateX(-50%); z-index: 1000; width: 85%; max-width: 350px; }
+.toast {
+    background: linear-gradient(135deg, #ffffff, var(--neon-pink)); color: #030207;
+    padding: 16px 24px; border-radius: 20px; font-weight: bold; margin-bottom: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5), 0 0 20px rgba(255,174,201,0.2);
+    font-size: 1rem; font-family: var(--font-rounded); text-align: center;
+    animation: entrance 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
